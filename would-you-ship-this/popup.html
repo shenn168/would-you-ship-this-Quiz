@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Would You Ship This?</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Would You Ship This?</h1>
+      <p class="subtitle">Practice product cybersecurity decisions.</p>
+    </header>
+
+    <section id="home-screen" class="screen active">
+      <div class="card">
+        <h2>Choose a mode</h2>
+        <div class="button-group">
+          <button id="quick-round-btn" class="primary-btn">Quick Round</button>
+          <button id="practice-btn" class="secondary-btn">Practice by Category</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your progress</h2>
+        <div id="progress-summary" class="stats"></div>
+      </div>
+    </section>
+
+    <section id="category-screen" class="screen">
+      <div class="card">
+        <h2>Select a category</h2>
+        <div class="button-group vertical">
+          <button class="category-btn" data-category="web_mobile">Web/Mobile</button>
+          <button class="category-btn" data-category="cloud_api">Cloud/API</button>
+          <button class="category-btn" data-category="embedded_iot">Embedded/IoT</button>
+          <button class="category-btn" data-category="automotive">Automotive</button>
+          <button class="category-btn" data-category="ai_security">AI Product Security</button>
+        </div>
+        <button id="back-home-btn" class="text-btn">Back</button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen">
+      <div class="card">
+        <div class="quiz-top">
+          <span id="question-counter"></span>
+          <span id="question-category" class="tag"></span>
+        </div>
+
+        <h2 id="scenario-title"></h2>
+        <p id="scenario-text" class="scenario-text"></p>
+
+        <div id="answer-buttons" class="button-group vertical">
+          <button class="answer-btn" data-answer="ship">Ship</button>
+          <button class="answer-btn" data-answer="mitigate">Ship with mitigations</button>
+          <button class="answer-btn danger" data-answer="do_not_ship">Do not ship</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <div class="card">
+        <h2 id="result-title"></h2>
+        <p id="result-correct-answer" class="result-answer"></p>
+        <p id="result-explanation"></p>
+
+        <div class="result-block">
+          <h3>Key risks</h3>
+          <ul id="risk-list"></ul>
+        </div>
+
+        <div class="result-block">
+          <h3>Security principle</h3>
+          <p id="principle-text"></p>
+        </div>
+
+        <details class="learn-more">
+          <summary>Learn more</summary>
+          <p id="learn-more-text"></p>
+        </details>
+
+        <div class="button-group">
+          <button id="next-btn" class="primary-btn">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="final-screen" class="screen">
+      <div class="card">
+        <h2>Round complete</h2>
+        <p id="final-score"></p>
+        <p id="final-verdict" class="final-verdict"></p>
+
+        <div class="result-block">
+          <h3>Takeaways</h3>
+          <ul id="takeaway-list"></ul>
+        </div>
+
+        <div class="button-group">
+          <button id="play-again-btn" class="primary-btn">Play Again</button>
+          <button id="home-btn" class="secondary-btn">Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/scenarios.js"></script>
+  <script src="lib/utils.js"></script>
+  <script src="lib/storage.js"></script>
+  <script src="lib/quiz.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
